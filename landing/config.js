@@ -12,7 +12,7 @@ window.CARD = {
   "whatsappText": "Olá Gabriel! Vi seu cartão e queria conversar.",
   "email": "contatogabrieldati@gmail.com",
   "website": "https://www.inceptum.com.br/",
-  "theme": { "mode": "auto", "accent": "#38BDF8" },
+  "brand": "Inceptum",
   "socials": [
     { "type": "instagram", "label": "Instagram", "url": "https://www.instagram.com/gabrielcporto" },
     { "type": "linkedin",  "label": "LinkedIn",  "url": "https://www.linkedin.com/in/gbrl-prt/" },

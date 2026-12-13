@@ -43,7 +43,8 @@
   .page { width: 100%; max-width: 390px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; justify-content: space-between;
           background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
   /* Banner */
-  .banner { position: relative; height: calc(160px + env(safe-area-inset-top)); overflow: hidden; background: var(--banner); }
+  .banner { position: relative; height: calc(160px + env(safe-area-inset-top)); overflow: hidden; background: var(--bg-top); }
+  .banner::before { content: ""; position: absolute; inset: -25% -15%; background: var(--banner); will-change: transform; }
   .banner .img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .4s; }
   .banner .img.on { opacity: 1; }
   .banner::after { content: ""; position: absolute; inset: auto 0 0 0; height: 32px; background: linear-gradient(to top, var(--bg-top), transparent); }
@@ -65,7 +66,7 @@
   .actions { padding: 24px 20px 0; display: grid; gap: 12px; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 20px; border-radius: 16px;
          font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; box-shadow: var(--shadow-btn);
-         transition: transform .12s ease-out, filter .12s; -webkit-tap-highlight-color: transparent; }
+         transition: transform .12s ease-out, filter .12s; -webkit-tap-highlight-color: transparent; position: relative; overflow: hidden; }
   .btn:hover { filter: brightness(1.05); } .btn:active { transform: scale(.98); }
   .btn.wa { background: var(--wa); color: var(--on-wa); } .btn.save { background: var(--accent); color: var(--on-accent); }
   svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -90,9 +91,49 @@
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
            background: var(--text); color: var(--bg-top); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .25s; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== Animações (só transform/opacity; desligam com prefers-reduced-motion) ===== */
+  @keyframes drift { from { transform: translate3d(-3%, -2%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.12); } }
+  @keyframes kb    { from { transform: scale(1); } to { transform: scale(1.08) translate3d(-1%, -1%, 0); } }
+  @keyframes glow  { 0%, 100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+  @keyframes ring  { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+  @keyframes dotp  { 0% { box-shadow: 0 0 0 4px var(--bg-top), 0 0 0 4px rgba(34,197,94,.55); } 70%, 100% { box-shadow: 0 0 0 4px var(--bg-top), 0 0 0 13px rgba(34,197,94,0); } }
+  @keyframes shine { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(420%) skewX(-20deg); } }
+  @keyframes wave  { 0%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  @keyframes up    { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes pop   { from { opacity: 0; transform: scale(.88); } }
+  @keyframes fade  { from { opacity: 0; } }
+  .banner::before { animation: drift 20s ease-in-out infinite alternate; }
+  .banner .img.on { animation: kb 26s ease-in-out infinite alternate; }
+  .avatar-wrap::before { animation: glow 4s ease-in-out infinite; }
+  .avatar { isolation: isolate; }
+  .avatar::before, .avatar::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; z-index: -1; animation: ring 3.6s ease-out infinite; }
+  .avatar::after { animation-delay: 1.8s; }
+  .dot { animation: dotp 2s ease-out infinite; }
+  .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; pointer-events: none;
+                background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: translateX(-160%) skewX(-20deg); animation: shine 5s ease-in-out infinite; }
+  .btn.save::after { animation-delay: 2.5s; }
+  .share .w1 { animation: wave 1.8s ease-in-out infinite; }
+  .share .w2 { animation: wave 1.8s ease-in-out .25s infinite; }
+  .share .w3 { animation: wave 1.8s ease-in-out .5s infinite; }
+  /* entrada escalonada (backwards = não prende o estado final, :active continua funcionando) */
+  .avatar-wrap { animation: pop .8s cubic-bezier(.2,.8,.2,1) .05s backwards; }
+  .id { animation: up .7s cubic-bezier(.2,.7,.2,1) .2s backwards; }
+  .actions { animation: up .7s cubic-bezier(.2,.7,.2,1) .38s backwards; }
+  .socials-wrap h2 { animation: fade .6s ease .5s backwards; }
+  .grid li { animation: up .55s cubic-bezier(.2,.7,.2,1) backwards; }
+  .grid li:nth-child(1) { animation-delay: 0.62s; }
+  .grid li:nth-child(2) { animation-delay: 0.69s; }
+  .grid li:nth-child(3) { animation-delay: 0.76s; }
+  .grid li:nth-child(4) { animation-delay: 0.83s; }
+  .grid li:nth-child(5) { animation-delay: 0.90s; }
+  .grid li:nth-child(6) { animation-delay: 0.97s; }
+  .grid li:nth-child(7) { animation-delay: 1.04s; }
+  .grid li:nth-child(8) { animation-delay: 1.11s; }
+  footer { animation: fade 1s ease 1.2s backwards; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   [hidden] { display: none !important; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -130,7 +171,7 @@
 
   <footer>
     <button class="share" id="share" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="w3" d="M2 8.82a15 15 0 0 1 20 0"/><path class="w2" d="M5 12.859a10 10 0 0 1 14 0"/><path class="w1" d="M8.5 16.429a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg>
       Toque para compartilhar
     </button>
     <p class="copy" id="copy"></p>

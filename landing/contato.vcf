@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Nome;Seu;;;
+FN:Seu Nome
+ORG:Sua Empresa
+TITLE:Seu cargo ou profissão
+TEL;TYPE=CELL,VOICE,pref:+5511999999999
+EMAIL;TYPE=INTERNET,WORK:voce@exemplo.com
+URL:https://exemplo.com
+URL;TYPE=Instagram:https://instagram.com/seuuser
+URL;TYPE=LinkedIn:https://linkedin.com/in/seuuser
+URL;TYPE=GitHub:https://github.com/seuuser
+URL;TYPE=YouTube:https://youtube.com/@seuuser
+NOTE:Uma frase curta sobre o que você faz.
+END:VCARD

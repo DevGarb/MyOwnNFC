@@ -2,9 +2,9 @@
 window.CARD = {
   "name": "Gabriel Porto",
   "contactName": "Gabriel Porto - T.I",
-  "role": "T.I",
-  "bio": "",
-  "company": "",
+  "role": "Empresário de TI",
+  "bio": "Desenvolvo soluções sob medida e estruturo a tecnologia e a governança de TI das empresas.",
+  "company": "Inceptum Tecnologia",
   "photo": "foto.jpg",
   "banner": "banner.jpg",
   "available": true,

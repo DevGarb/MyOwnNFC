@@ -8,7 +8,7 @@ Página estática (HTML + CSS + JS puro, sem build): foto, nome/cargo, botão **
 3. Gere o contato: `python3 gerar-vcf.py` (recria `contato.vcf` com seus dados e a foto).
 4. Publique a pasta `landing/` e grave a URL na tag.
 
-Tema: `theme.mode` = `auto` (segue o celular), `dark` ou `light`; `theme.accent` muda a cor de destaque. `available:false` esconde o ponto verde.
+Layout do design system Inceptum (tema escuro, fontes Instrument Serif/Sans e Space Mono hospedadas em `fonts/`). `brand` muda a marca do topo e do rodapé; `available:false` esconde o ponto verde; sem `banner.jpg` aparece só o glow com circuitos.
 
 Redes suportadas em `type`: instagram, linkedin, github, youtube, facebook, x, tiktok, website, email.
 

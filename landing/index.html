@@ -74,7 +74,15 @@
   h1 em { font-style: italic; color: var(--orange); }
   .role { text-transform: uppercase; color: var(--orange); }
   .company { font-size: 14px; line-height: 20px; color: var(--muted); }
-  .bio { font-size: 15px; line-height: 22px; color: var(--muted); max-width: 300px; padding-top: 4px; text-wrap: pretty; }
+  /* Letreiro: a frase corre da direita para a esquerda (texto estático fica só para leitores de tela / reduced-motion) */
+  .ticker { align-self: stretch; margin: 6px -20px 0; overflow: hidden; white-space: nowrap;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .track { display: flex; width: max-content; will-change: transform; animation: marquee 20s linear infinite; }
+  .half { display: flex; flex: none; align-items: center; }
+  .tk { font-size: 15px; line-height: 22px; color: var(--muted); }
+  .tk-dot { flex: none; width: 6px; height: 6px; margin: 0 24px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px rgba(250,129,30,.6); }
+  .ticker:active .track { animation-play-state: paused; }
+  .bio-static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* 4. Ações */
   .actions { width: 100%; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 12px; }
@@ -125,6 +133,7 @@
   @keyframes up    { from { opacity: 0; transform: translateY(14px); } }
   @keyframes pop   { from { opacity: 0; transform: scale(.88); } }
   @keyframes fade  { from { opacity: 0; } }
+  @keyframes marquee { to { transform: translateX(-50%); } }
   .banner .glow { animation: drift 20s ease-in-out infinite alternate; }
   .banner .photo.on { animation: kb 26s ease-in-out infinite alternate; }
   .circuit circle { animation: node 3.2s ease-in-out infinite; } .circuit circle:nth-of-type(2) { animation-delay: 1s; } .circuit circle:nth-of-type(3) { animation-delay: 2s; }
@@ -147,7 +156,11 @@
   .grid li:nth-child(1) { animation-delay: .62s; } .grid li:nth-child(2) { animation-delay: .69s; } .grid li:nth-child(3) { animation-delay: .76s; } .grid li:nth-child(4) { animation-delay: .83s; }
   .grid li:nth-child(5) { animation-delay: .90s; } .grid li:nth-child(6) { animation-delay: .97s; } .grid li:nth-child(7) { animation-delay: 1.04s; } .grid li:nth-child(8) { animation-delay: 1.11s; }
   footer { animation: fade 1s ease 1.2s backwards; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .ticker { display: none; }
+    .bio-static { position: static; width: auto; height: auto; clip: auto; white-space: normal; font-size: 15px; line-height: 22px; color: var(--muted); max-width: 300px; padding-top: 4px; text-wrap: pretty; }
+  }
 </style>
 </head>
 <body>
@@ -183,7 +196,8 @@
       <h1 id="name"></h1>
       <p class="mono role" id="role"></p>
       <p class="company" id="company"></p>
-      <p class="bio" id="bio"></p>
+      <p class="bio-static" id="bio"></p>
+      <div class="ticker" id="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
     </section>
 
     <section class="actions" aria-label="Ações principais">
@@ -239,6 +253,20 @@
   if (words.length > 1) { var em = document.createElement('em'); em.textContent = words.pop(); h1.appendChild(document.createTextNode(words.join(' ') + ' ')); h1.appendChild(em); }
   else h1.textContent = words[0] || '';
   [['role', c.role], ['company', c.company], ['bio', c.bio]].forEach(function (p) { $(p[0]).textContent = p[1] || ''; $(p[0]).hidden = !p[1]; });
+  $('ticker').hidden = !c.bio;
+  (function buildTicker() {
+    if (!c.bio) return;
+    var track = $('track'), box = $('ticker'), W = box.clientWidth || 390;
+    function unit(half) { var t = document.createElement('span'); t.className = 'tk'; t.textContent = c.bio; var d = document.createElement('i'); d.className = 'tk-dot'; half.appendChild(t); half.appendChild(d); }
+    function build() {
+      track.textContent = '';
+      var h1 = document.createElement('div'); h1.className = 'half'; track.appendChild(h1);
+      unit(h1); for (var n = 0; h1.scrollWidth < W && n < 12; n++) unit(h1);
+      track.appendChild(h1.cloneNode(true));
+      track.style.animationDuration = Math.max(8, h1.scrollWidth / 45) + 's';   // ~45 px/s
+    }
+    build(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  })();
   $('brand').textContent = brand;
   $('copy').textContent = '© ' + new Date().getFullYear() + ' ' + brand + ' · ' + c.name;
   $('dot').hidden = c.available === false;

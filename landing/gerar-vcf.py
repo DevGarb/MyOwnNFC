@@ -12,9 +12,9 @@ def esc(s):
     s = str(s).replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
     return s.replace("\n", "\\n")
 
-name = card["name"].strip()
+name = card.get("contactName", card["name"]).strip()  # nome gravado na agenda
 parts = name.split()
-family, given = (parts[-1], " ".join(parts[:-1])) if len(parts) > 1 else ("", name)
+given, family = (parts[0], " ".join(parts[1:])) if len(parts) > 1 else (name, "")  # 1ª palavra = nome; resto = sobrenome
 
 L = ["BEGIN:VCARD", "VERSION:3.0",
      f"N:{esc(family)};{esc(given)};;;", f"FN:{esc(name)}"]

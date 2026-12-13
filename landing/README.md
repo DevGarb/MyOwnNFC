@@ -4,9 +4,11 @@ Página estática (HTML + CSS + JS puro, sem build): foto, nome/cargo, botão **
 
 ## Como personalizar
 1. Edite `config.js` (nome, cargo, WhatsApp com DDI+DDD, e-mail, redes, cores).
-2. Coloque sua foto como `foto.jpg` nesta pasta (quadrada, até ~300 KB).
+2. Coloque sua foto como `foto.jpg` (quadrada, até ~300 KB) e, opcional, um `banner.jpg` (~1200x400) nesta pasta. Sem eles, aparecem as iniciais e o gradiente.
 3. Gere o contato: `python3 gerar-vcf.py` (recria `contato.vcf` com seus dados e a foto).
 4. Publique a pasta `landing/` e grave a URL na tag.
+
+Tema: `theme.mode` = `auto` (segue o celular), `dark` ou `light`; `theme.accent` muda a cor de destaque. `available:false` esconde o ponto verde.
 
 Redes suportadas em `type`: instagram, linkedin, github, youtube, facebook, x, tiktok, website, email.
 

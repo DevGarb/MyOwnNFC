@@ -1,15 +1,13 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Nome;Seu;;;
-FN:Seu Nome
-ORG:Sua Empresa
-TITLE:Seu cargo ou profissão
-TEL;TYPE=CELL,VOICE,pref:+5511999999999
-EMAIL;TYPE=INTERNET,WORK:voce@exemplo.com
-URL:https://exemplo.com
-URL;TYPE=Instagram:https://instagram.com/seuuser
-URL;TYPE=LinkedIn:https://linkedin.com/in/seuuser
-URL;TYPE=GitHub:https://github.com/seuuser
-URL;TYPE=YouTube:https://youtube.com/@seuuser
-NOTE:Uma frase curta sobre o que você faz.
+N:Porto - T.I;Gabriel;;;
+FN:Gabriel Porto - T.I
+TITLE:T.I
+TEL;TYPE=CELL,VOICE,pref:+5585985302993
+EMAIL;TYPE=INTERNET,WORK:contatogabrieldati@gmail.com
+URL:https://www.inceptum.com.br/
+URL;TYPE=Instagram:https://www.instagram.com/gabrielcporto
+URL;TYPE=LinkedIn:https://www.linkedin.com/in/gbrl-prt/
+URL;TYPE=GitHub:https://github.com/DevGarb
+URL;TYPE=YouTube:https://www.youtube.com/@GabrieldaTI
 END:VCARD
